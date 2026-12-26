@@ -1,6 +1,6 @@
 # Claude Code + Substack
 
-**Turn rough notes into a formatted Substack draft by talking to Claude Code. You review it, then publish.**
+**Turn rough notes into a formatted Substack draft by talking to Claude Code. You review it and press Publish.**
 
 ## Quick start
 
@@ -19,7 +19,7 @@ cd claude-code-substack
 uvx substack-api-mcp@1.0.7 connect --token
 ```
 
-Paste your `substack.sid` cookie when asked ([where to find it](#find-your-substack-cookie)). It works like a password, so paste it only in your own terminal, never in a chat.
+Run it exactly as shown. When it asks, paste your `substack.sid` cookie ([where to find it](#find-your-substack-cookie)) and press Enter. It works like a password, so paste it only in your own terminal, never in a chat.
 
 **3. Open Claude Code and ask**
 
@@ -29,16 +29,22 @@ claude
 
 Approve the `substack` server, then say: *"Turn posts/example.md into a Substack draft. Don't publish it."*
 
+**4. Review and publish**
+
+Open the draft on your computer or phone, check it and press **Publish**. Nothing reaches your readers until you do.
+
 The skill itself is one file: [SKILL.md](.claude/skills/substack/SKILL.md).
 
 ## What it does
 
 - Edits and formats your article while keeping your voice
 - Uploads your images and saves a private draft
-- Is told to publish or schedule only after you approve
+- Gives you the link to review and publish
 - Reads your post stats
 
-I used this workflow to prepare [my guide to the 16VC Founder Grants](https://salaudeen.substack.com/p/beyond-the-10k-a-founders-guide-to). Substack asked for a fresh sign-in at the last step, so I pressed Publish myself. That can happen to you too, and [the fix is below](#if-something-goes-wrong).
+I used this workflow to prepare [my guide to the 16VC Founder Grants](https://salaudeen.substack.com/p/beyond-the-10k-a-founders-guide-to). Claude edited it and saved the draft, then I pressed Publish.
+
+**Can Claude press Publish too?** Treat that as experimental. The connector has a publish tool, but Substack asked for another sign-in both times I tried it, even straight after I had signed in again. Saving drafts worked.
 
 **Know the risks.** This uses [substack-api-mcp](https://github.com/cotletdev/substack-api-mcp-server), an unofficial connector that works through your own login. Neither it nor this repo is made by Substack. It could stop working if Substack changes something, and you are responsible for following Substack's terms.
 
@@ -47,7 +53,7 @@ I used this workflow to prepare [my guide to the 16VC Founder Grants](https://sa
 1. Sign in to Substack in Chrome.
 2. Press `F12` and open **Application > Cookies > https://substack.com**.
 3. Copy the value of `substack.sid`.
-4. Paste it into the connect command from step 2. The prompt calls it `auth_token`, and nothing appears as you paste.
+4. Run the connect command from step 2 with nothing after it. Wait for `auth_token cookie value (input hidden):`, then paste once and press Enter. Nothing appears as you paste.
 5. Run `uvx substack-api-mcp@1.0.7 status`. It should show your name.
 
 > ### Protect that cookie
@@ -60,7 +66,7 @@ I used this workflow to prepare [my guide to the 16VC Founder Grants](https://sa
 ## More things to ask
 
 - "Edit this article, add cover.png at the top and save it as a draft."
-- "Publish that draft and email it to everyone."
+- "Check my draft for spelling, broken links and claims I should verify."
 - "How did my last post do?"
 
 Your files in `posts/` are ignored by Git, so drafts don't end up in your public fork.
@@ -69,7 +75,9 @@ Your files in `posts/` are ignored by Git, so drafts don't end up in your public
 
 | Problem | Fix |
 |---|---|
-| Substack asks you to sign in again | Open the draft and press Publish yourself, or sign out and in, then [connect again](#find-your-substack-cookie) |
+| Substack asks you to sign in again when publishing | Open the draft and press Publish yourself. Signing in again didn't fix this for me |
+| `unrecognized arguments` when connecting | Don't put the cookie on the command line. Run the command, then paste when asked |
+| "Substack did not confirm the session" | Copy the whole cookie again, run the command and paste it only once |
 | Claude's edits disappear | Close the draft in every Substack tab and app, then ask Claude to update it again |
 | Tables look wrong | Substack drafts made this way don't support tables, so ask for a list |
 | Claude can't see the Substack tools | Restart Claude Code in this folder and approve the server |
