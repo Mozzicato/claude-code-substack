@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "substack": {
+      "command": "uvx",
+      "args": [
+        "substack-api-mcp@1.0.7",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__substack__add_subscriber",
+      "mcp__substack__cancel_scheduled_post",
+      "mcp__substack__create_draft",
+      "mcp__substack__create_post_tag",
+      "mcp__substack__create_subscriber_tag",
+      "mcp__substack__delete_comment",
+      "mcp__substack__delete_post",
+      "mcp__substack__duplicate_post",
+      "mcp__substack__follow_user",
+      "mcp__substack__like_comment",
+      "mcp__substack__like_post",
+      "mcp__substack__pin_comment",
+      "mcp__substack__publish_note",
+      "mcp__substack__publish_post",
+      "mcp__substack__recommend_publication",
+      "mcp__substack__remove_comment",
+      "mcp__substack__remove_subscriber",
+      "mcp__substack__reply_to_comment",
+      "mcp__substack__reply_to_note",
+      "mcp__substack__schedule_post",
+      "mcp__substack__send_message",
+      "mcp__substack__tag_post",
+      "mcp__substack__tag_subscribers",
+      "mcp__substack__unpublish_post",
+      "mcp__substack__update_draft"
+    ]
+  }
+}

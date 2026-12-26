@@ -1,0 +1,9 @@
+# Your Substack login. Never commit it.
+session.json
+.env
+.env.*
+*.cookie
+# Your unpublished drafts and images stay on your computer
+posts/*
+!posts/example.md
+__pycache__/
