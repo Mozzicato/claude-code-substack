@@ -1,54 +1,54 @@
 # Claude Code + Substack
 
-Write, edit, format and publish Substack posts by talking to Claude Code.
+**Turn rough notes into a formatted Substack draft by talking to Claude Code. You review it, then publish.**
 
-This repo contains a Claude Code skill and a ready-made setup. Give Claude your notes or a rough draft. It cleans up the text, adds your image and saves a private draft for you to review. It is told to publish only after you approve.
+## Quick start
 
-I used this workflow to prepare [my guide to the 16VC Founder Grants](https://salaudeen.substack.com/p/beyond-the-10k-a-founders-guide-to). Substack asked for a fresh sign-in at the last step, so I pressed Publish myself. That can happen to you too, and the fix is below.
-
-## Before you start
-
-You need:
-
-- [Claude Code](https://claude.com/claude-code)
-- [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the Substack connector
-- A Substack publication you can publish to
-
-**Know the risks.** This uses [substack-api-mcp](https://github.com/cotletdev/substack-api-mcp-server), an unofficial connector that works through your own login. Neither it nor this repo is made by Substack. It could stop working if Substack changes something, and you are responsible for following Substack's terms.
-
-## Set up
+You need [Claude Code](https://claude.com/claude-code), [uv](https://docs.astral.sh/uv/getting-started/installation/) and a Substack publication.
 
 **1. Get the repo**
-
-Clone it directly, or fork it first and clone your fork:
 
 ```bash
 git clone https://github.com/Mozzicato/claude-code-substack.git
 cd claude-code-substack
 ```
 
-**2. Copy your Substack login cookie**
-
-Sign in to Substack in Chrome. Press `F12`, open **Application > Cookies > https://substack.com**, and copy the value of `substack.sid`.
-
-**3. Connect**
-
-Run this in your own terminal and paste the value when asked. The prompt calls it `auth_token`, and nothing appears as you paste:
+**2. Connect your Substack**
 
 ```bash
 uvx substack-api-mcp@1.0.7 connect --token
-uvx substack-api-mcp@1.0.7 status
 ```
 
-The second command should show your name.
+Paste your `substack.sid` cookie when asked ([where to find it](#find-your-substack-cookie)). It works like a password, so paste it only in your own terminal, never in a chat.
 
-**4. Open Claude Code in this folder**
+**3. Open Claude Code and ask**
 
 ```bash
 claude
 ```
 
-Approve the `substack` server when asked.
+Approve the `substack` server, then say: *"Turn posts/example.md into a Substack draft. Don't publish it."*
+
+The skill itself is one file: [SKILL.md](.claude/skills/substack/SKILL.md).
+
+## What it does
+
+- Edits and formats your article while keeping your voice
+- Uploads your images and saves a private draft
+- Is told to publish or schedule only after you approve
+- Reads your post stats
+
+I used this workflow to prepare [my guide to the 16VC Founder Grants](https://salaudeen.substack.com/p/beyond-the-10k-a-founders-guide-to). Substack asked for a fresh sign-in at the last step, so I pressed Publish myself. That can happen to you too, and [the fix is below](#if-something-goes-wrong).
+
+**Know the risks.** This uses [substack-api-mcp](https://github.com/cotletdev/substack-api-mcp-server), an unofficial connector that works through your own login. Neither it nor this repo is made by Substack. It could stop working if Substack changes something, and you are responsible for following Substack's terms.
+
+## Find your Substack cookie
+
+1. Sign in to Substack in Chrome.
+2. Press `F12` and open **Application > Cookies > https://substack.com**.
+3. Copy the value of `substack.sid`.
+4. Paste it into the connect command from step 2. The prompt calls it `auth_token`, and nothing appears as you paste.
+5. Run `uvx substack-api-mcp@1.0.7 status`. It should show your name.
 
 > ### Protect that cookie
 > It works like a password: anyone who has it can use your Substack account.
@@ -57,11 +57,8 @@ Approve the `substack` server when asked.
 > - The connector saves it as plain text in `.config/substack-api-mcp/session.json` in your user folder. Don't connect on a shared computer.
 > - If it leaks, sign out of Substack and back in, then connect again.
 
-## Use it
+## More things to ask
 
-Try asking:
-
-- "Turn posts/example.md into a Substack draft. Don't publish it."
 - "Edit this article, add cover.png at the top and save it as a draft."
 - "Publish that draft and email it to everyone."
 - "How did my last post do?"
@@ -72,7 +69,7 @@ Your files in `posts/` are ignored by Git, so drafts don't end up in your public
 
 | Problem | Fix |
 |---|---|
-| Substack asks you to sign in again | Open the draft and press Publish yourself, or sign out and in, then repeat steps 2 and 3 |
+| Substack asks you to sign in again | Open the draft and press Publish yourself, or sign out and in, then [connect again](#find-your-substack-cookie) |
 | Claude's edits disappear | Close the draft in every Substack tab and app, then ask Claude to update it again |
 | Tables look wrong | Substack drafts made this way don't support tables, so ask for a list |
 | Claude can't see the Substack tools | Restart Claude Code in this folder and approve the server |
